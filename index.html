@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日可愛貓咪占卜 · Daily Cat Oracle</title>
+  <meta name="description" content="每天抽一張神秘貓咪卡，看看今日運勢、幸運色與貓咪的小建議。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 背景星空 -->
+  <div class="sky" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow" id="today-label">—</p>
+      <h1>每日可愛貓咪占卜</h1>
+      <p class="subtitle">十二隻神秘貓咪守護著今天的祕密。<br />靜下心，讓牠們為你指引方向。</p>
+    </header>
+
+    <!-- 1. 開始畫面 -->
+    <section class="intro" id="intro">
+      <button class="btn btn-primary" id="btn-shuffle">
+        <span class="btn-icon" aria-hidden="true">✦</span> 開始洗牌
+      </button>
+      <p class="hint">每天可以抽一張，結果會保留到午夜。</p>
+    </section>
+
+    <!-- 2. 洗牌與選牌區 -->
+    <section class="table" id="table" hidden>
+      <p class="table-hint" id="table-hint">貓咪正在洗牌中⋯</p>
+      <div class="deck" id="deck" role="list" aria-label="十二張蓋著的占卜卡"></div>
+    </section>
+
+    <!-- 3. 結果 -->
+    <section class="result" id="result" hidden aria-live="polite">
+      <div class="result-card-wrap" id="result-card"></div>
+
+      <article class="reading">
+        <p class="reading-number" id="r-number"></p>
+        <h2 class="reading-title" id="r-name"></h2>
+        <p class="reading-en" id="r-en"></p>
+
+        <div class="reading-block">
+          <h3>今日運勢</h3>
+          <p class="level"><span id="r-level"></span> <span class="stars" id="r-stars" aria-hidden="true"></span></p>
+          <p id="r-fortune"></p>
+        </div>
+
+        <div class="reading-block">
+          <h3>幸運色</h3>
+          <p class="lucky"><span class="swatch" id="r-swatch"></span><span id="r-color"></span></p>
+        </div>
+
+        <div class="reading-block advice">
+          <h3>貓咪的建議</h3>
+          <p id="r-advice"></p>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-ghost" id="btn-copy">複製今日結果</button>
+        </div>
+        <p class="hint" id="countdown"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>僅供娛樂 · 貓咪說的話不一定準，但一定可愛 🐾</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
