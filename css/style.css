@@ -1,0 +1,296 @@
+/* =========================================================
+   每日可愛貓咪占卜 — 樣式
+   ========================================================= */
+:root {
+  --bg-1: #0f0b24;
+  --bg-2: #241a4d;
+  --gold: #f6d38a;
+  --gold-soft: rgba(246, 211, 138, .35);
+  --text: #f3eefe;
+  --muted: #b8afd6;
+  --panel: rgba(255, 255, 255, .06);
+  --card-accent: #b9a7ff;
+  --radius: 14px;
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Source Han Serif TC", serif;
+  --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; min-height: 100%; }
+html { background: var(--bg-1); }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: radial-gradient(ellipse at 50% -10%, var(--bg-2), var(--bg-1) 65%) fixed;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 星空背景 ---------- */
+.sky {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 34%, #f6d38a 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 28%, #f6d38a 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 52% 92%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 84%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 36% 50%, #fff 50%, transparent 51%);
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+/* ---------- 版面 ---------- */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 5vw, 2.9rem);
+  letter-spacing: .12em;
+  margin: .2em 0 .3em;
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(246, 211, 138, .35);
+}
+.eyebrow {
+  margin: 0;
+  font-size: .85rem;
+  letter-spacing: .2em;
+  color: var(--muted);
+}
+.subtitle { color: var(--muted); margin: 0 0 2rem; }
+.hint { color: var(--muted); font-size: .85rem; margin-top: 1rem; }
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: .85em 2em;
+  border: 1px solid var(--gold);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn-primary {
+  font-size: 1.1rem;
+  letter-spacing: .15em;
+  color: #1a1235;
+  background: linear-gradient(135deg, #ffe7ac, var(--gold) 50%, #d9a94e);
+  box-shadow: 0 0 0 0 var(--gold-soft);
+  animation: pulse 2.4s infinite;
+}
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { color: var(--gold); background: transparent; }
+.btn-ghost:hover { background: rgba(246, 211, 138, .1); }
+.btn-icon { display: inline-block; margin-right: .3em; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(246, 211, 138, .45); }
+  70% { box-shadow: 0 0 0 18px rgba(246, 211, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(246, 211, 138, 0); }
+}
+
+/* ---------- 牌桌 ---------- */
+.table-hint {
+  font-family: var(--font-serif);
+  color: var(--gold);
+  letter-spacing: .1em;
+  min-height: 1.7em;
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  max-width: 720px;
+  margin: 1.2rem auto 0;
+  perspective: 1200px;
+}
+@media (max-width: 640px) {
+  .deck { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+}
+
+/* ---------- 卡片（共用） ---------- */
+.card {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+  perspective: 1000px;
+  will-change: transform;
+}
+.card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.3, 1.3, .5, 1);
+}
+.card-face {
+  position: absolute; inset: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
+}
+.card-face svg { display: block; width: 100%; height: 100%; }
+.card-front { transform: rotateY(180deg); }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-numeral {
+  position: absolute; top: 5.5%; left: 0; right: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(.5rem, 1.6vw, .8rem);
+  letter-spacing: .2em;
+  color: var(--gold);
+  opacity: .9;
+  text-align: center;
+  pointer-events: none;
+}
+.card-name {
+  position: absolute; bottom: 4.5%; left: 8%; right: 8%;
+  font-family: var(--font-serif);
+  font-size: clamp(.5rem, 1.8vw, .85rem);
+  letter-spacing: .12em;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .7);
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* 可點選狀態 */
+.deck.pickable .card { cursor: pointer; }
+.deck.pickable .card .card-inner { transition: transform .25s; }
+.deck.pickable .card:hover .card-inner,
+.deck.pickable .card:focus-visible .card-inner {
+  transform: translateY(-10px) rotate(-2deg);
+}
+.deck.pickable .card:hover .card-face,
+.deck.pickable .card:focus-visible .card-face {
+  box-shadow: 0 0 0 2px var(--gold), 0 0 26px rgba(246, 211, 138, .55);
+}
+.card:focus-visible { outline: none; }
+
+/* 選中後：其他牌淡出、被選中的牌放大翻面 */
+.deck.has-choice .card:not(.chosen) {
+  opacity: .18;
+  transform: scale(.92);
+  transition: opacity .5s, transform .5s;
+}
+.card.chosen { z-index: 5; transform: scale(1.18); transition: transform .4s; }
+.card.chosen .card-face { box-shadow: 0 0 0 2px var(--gold), 0 0 40px rgba(246, 211, 138, .6); }
+
+/* ---------- 結果 ---------- */
+.result {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 40px;
+  align-items: start;
+  text-align: left;
+  margin-top: 1rem;
+  scroll-margin-top: 20px;
+}
+@media (max-width: 720px) {
+  .result { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+  .result-card-wrap { width: 100%; max-width: 240px; margin: 0 auto; }
+}
+
+.card.big .card-inner { transform: none; }
+.card.big .card-front { transform: none; }
+.card.big .card-face {
+  box-shadow: 0 0 0 1px var(--gold-soft), 0 0 50px color-mix(in srgb, var(--card-accent) 45%, transparent), 0 18px 40px rgba(0,0,0,.5);
+}
+.card.big .card-numeral { font-size: 1rem; }
+.deck .card-numeral { display: none; } /* 小牌上省略羅馬數字，避免與符號重疊 */
+.card.big .card-name { font-size: 1.1rem; }
+
+.reading {
+  background: var(--panel);
+  border: 1px solid rgba(246, 211, 138, .18);
+  border-radius: 20px;
+  padding: 28px 30px;
+  backdrop-filter: blur(6px);
+}
+.reading-number { margin: 0; color: var(--gold); letter-spacing: .3em; font-size: .85rem; }
+.reading-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin: .1em 0 0;
+  letter-spacing: .1em;
+}
+.reading-en { margin: 0 0 1rem; color: var(--muted); font-style: italic; letter-spacing: .05em; }
+.reading-block { border-top: 1px dashed rgba(246, 211, 138, .22); padding-top: .9rem; margin-top: .9rem; }
+.reading-block h3 {
+  margin: 0 0 .3rem;
+  font-size: .8rem;
+  letter-spacing: .3em;
+  color: var(--gold);
+  font-weight: 600;
+}
+.reading-block p { margin: 0; }
+.level { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: .2rem !important; }
+.stars { color: var(--gold); font-size: 1rem; letter-spacing: .1em; margin-left: .4em; }
+.lucky { display: flex; align-items: center; gap: .7em; }
+@media (max-width: 720px) { .lucky { justify-content: center; } }
+.swatch {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 0 14px rgba(255, 255, 255, .25);
+  flex: none;
+}
+.advice p { font-family: var(--font-serif); font-size: 1.1rem; }
+.actions { margin-top: 1.4rem; }
+
+/* 結果出場動畫 */
+.result.animate .result-card-wrap { animation: reveal .8s cubic-bezier(.2, .9, .3, 1.2) both; }
+.result.animate .reading > * { animation: rise .6s ease both; }
+.result.animate .reading > *:nth-child(2) { animation-delay: .1s; }
+.result.animate .reading > *:nth-child(3) { animation-delay: .15s; }
+.result.animate .reading > *:nth-child(4) { animation-delay: .25s; }
+.result.animate .reading > *:nth-child(5) { animation-delay: .35s; }
+.result.animate .reading > *:nth-child(6) { animation-delay: .45s; }
+.result.animate .reading > *:nth-child(n+7) { animation-delay: .55s; }
+@keyframes reveal {
+  from { opacity: 0; transform: scale(.7) rotate(-6deg); filter: brightness(2); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 其他 ---------- */
+.footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 32px 16px 40px; opacity: .8; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: #2c2160;
+  border: 1px solid var(--gold-soft);
+  color: var(--text);
+  padding: .6em 1.2em;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
